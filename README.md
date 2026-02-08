@@ -12,6 +12,14 @@ A secure-by-design framework for building personal assistants, companion agents 
 - Compose deployment proposal: [deployment_docker_compose.md](./docs/deployment_docker_compose.md)
 - Pseudocode examples: [pseudo_code/](./pseudo_code/)
 
+## Packages
+
+- `packages/transport-lib`: tRPC transport helpers with mTLS enforcement (allowlist‑required).
+
+## Tooling
+
+This repo uses `pnpm` workspaces.
+
 ## Problem and Evidence
 
 OpenClaw-style assistants demonstrate strong UX but expose systemic risk. Typical deployments run a local gateway with a Control UI, store credentials locally, and load skills inside the gateway process. That coupling makes a single compromise catastrophic. Analyses report overly broad permissions (filesystem, shell, long-lived API tokens, network access), misconfigured or publicly exposed web UIs and unvetted skills ecosystems that can carry malware or exfiltrate data ([JFrog analysis](https://jfrog.com/blog/giving-openclaw-the-keys-to-your-kingdom-read-this-first/)). A high-severity 2026 issue (CVE-2026-25253) showed how a crafted link could leak a gateway token via WebSocket and allow remote command execution, highlighting how UI misconfiguration can bypass sandboxing and approvals ([The Hacker News](https://thehackernews.com/2026/02/openclaw-bug-enables-one-click-remote.html)). Recurring failure classes include prompt injection, over-broad integrations with long-lived tokens, supply-chain risk in skills and insecure UI defaults.

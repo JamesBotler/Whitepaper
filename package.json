@@ -1,0 +1,13 @@
+{
+  "name": "jamesbotler-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.12.2",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "coverage": "pnpm -r run coverage"
+  }
+}

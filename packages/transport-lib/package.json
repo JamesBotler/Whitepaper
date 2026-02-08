@@ -1,0 +1,40 @@
+{
+  "name": "transport-lib",
+  "version": "0.1.0",
+  "private": true,
+  "description": "tRPC transport helpers with mTLS enforcement",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsx --test test/**/*.test.ts",
+    "coverage": "c8 --reporter=text --reporter=lcov pnpm test"
+  },
+  "peerDependencies": {
+    "@trpc/client": "^10.0.0",
+    "@trpc/server": "^10.0.0",
+    "undici": "^6.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@trpc/client": "^10.0.0",
+    "@trpc/server": "^10.0.0",
+    "@types/node": "^20.11.0",
+    "c8": "^10.1.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "undici": "^6.6.0",
+    "zod": "^3.22.4"
+  }
+}
